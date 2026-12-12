@@ -345,21 +345,23 @@ h1 span{display:inline-block;margin-left:8px;padding:0 6px;font-size:29px;line-h
 #bgm button svg{width:58%;height:58%;fill:currentColor}
 #bgm button:active{background:linear-gradient(#c9ccd0,#dfe1e4)}
 #bgm button:focus-visible{outline:2px solid #6a98c7;outline-offset:1px}
-#bgm-play{width:30px;height:30px}
-#bgm-next{width:22px;height:22px}
+#bgm-play,#bgm-next{width:22px;height:22px}
 #bgm.on #bgm-play{background:linear-gradient(#fffbe0 0,#fbe9a0 49%,#f5d76e 50%,#faeaa6 100%);border-color:#b8962e}
-#bgm.on #bgm-play svg{animation:bgmBob 1.2s ease-in-out infinite}
-@keyframes bgmBob{50%{transform:translateY(-1.5px) rotate(-6deg)}}
 #bgm-title{max-width:170px;padding:3px 10px;border:1px solid #9aa0a8;border-radius:10px;background:linear-gradient(#fff,#eceef1);box-shadow:inset 0 1px 2px rgba(0,0,0,.12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bgm-yt{position:absolute;left:0;bottom:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
 @media(max-width:760px){#bgm-title{max-width:110px}}
-@media(max-width:600px){#bgm{gap:4px}#bgm-play{width:24px;height:24px}#bgm-next{width:20px;height:20px}#bgm-title{display:none}}
-@media(prefers-reduced-motion:reduce){#bgm.on #bgm-play svg{animation:none}}
+@media(max-width:600px){#bgm{gap:4px}#bgm-play,#bgm-next{width:20px;height:20px}#bgm-title{display:none}}
 
 /* =========================================================
-   배너 (Support 탭)
+   배너 (Support 탭) — 칸 비율 5:1, 그림이 다르면 비율 유지한 채 칸을 채우고 넘치는 쪽은 잘림
    ========================================================= */
 .bnl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 2px}
+.bnl:empty{display:none}
+.bnl .bn{position:relative;min-width:0}
+.bnl .bnempty{grid-column:1/-1;margin:2px 0;color:#777;font-size:11px;text-align:center}
+.bnl .bndel{top:-5px;right:-5px;z-index:1;width:17px;height:17px;border-radius:50%;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.bnadm{display:flex;justify-content:flex-end;margin:8px 0 2px}
+.bnadm .gl{font-size:10px;padding:3px 12px}
 .bnl a{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:5/1;overflow:hidden;border:1px solid #9aa0a8;border-radius:4px;background:linear-gradient(#fff,#e6e9ed);box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 1px 0 #fff;color:#1d2a4a;text-decoration:none}
 .bnl a:hover{border-color:#6a98c7}
 .bnl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -367,6 +369,24 @@ h1 span{display:inline-block;margin-left:8px;padding:0 6px;font-size:29px;line-h
 .bnl b::before{content:"";display:inline-block;width:12px;height:11px;margin-right:5px;vertical-align:-1px;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 112 100'%3E%3Cpath d='M50 86C20 62 3 46 3 28C3 14 14 4 27 4c10 0 19 6 23 15l-7 15 10 10-8 14 9 14z' fill='%23f5d76e'/%3E%3Cpath transform='translate(5 4) rotate(5 70 50)' d='M50 19c4-9 13-15 23-15c13 0 24 10 24 24c0 18-17 34-47 58l4-14l-9-14l8-14l-10-10l7-15z' fill='%23fae28f'/%3E%3C/svg%3E") center/contain no-repeat}
 @media(max-width:600px){.bnl{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.bnl b{font-size:11px}}
+
+/* 배너 등록 창 (관리자만) — 주문 창(#ov)과 같은 모양 */
+#bnov{position:fixed;inset:0;height:100svh;z-index:30;display:none;align-items:center;justify-content:center;padding:10px;background:rgba(20,28,40,.45);font:12px/1.5 "Lucida Grande",Geneva,Verdana,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#333}
+#bnov.on{display:flex}
+#bnov small{display:block;margin-top:3px;color:#777;font-size:10.5px;line-height:1.45}
+#bnov .fld{display:block;margin-top:10px}
+#bnov .fld>span{display:block;margin-bottom:3px;font-weight:700;font-size:11px;color:#555}
+#bnov input:not([type=file]){display:block;width:100%;height:30px;padding:0 8px;border:1px solid #9aa0a8;border-radius:4px;background:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,.18);font:13px/1 "Lucida Grande",Geneva,Verdana,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#1d2a4a;outline:none;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text}
+#bnov input:not([type=file]):focus{border-color:#6a98c7;box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 0 0 3px rgba(106,152,199,.4)}
+#bnov input[type=file]{width:100%;font-size:11px}
+#bnov .msg{min-height:1.5em;margin-top:8px;color:#dc143c;font-size:11px}
+#bnov .msg.ok{color:#3a5f8f}
+#bnov .act{align-items:center}
+#bnov .act .sp{flex:1}
+#bnov button:disabled{opacity:.55;cursor:default}
+.bnpv{position:relative;display:flex;align-items:center;justify-content:center;width:240px;max-width:100%;aspect-ratio:5/1;margin:0 auto;overflow:hidden;border:1px solid #9aa0a8;border-radius:4px;background:linear-gradient(#fff,#e6e9ed);box-shadow:0 1px 2px rgba(0,0,0,.2),inset 0 1px 0 #fff;color:#999;font-size:10px}
+.bnpv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:600px){#bnov input:not([type=file]){font-size:16px}}
 </style>
 </head><body>
 <!-- ===== 대문: 문구·버튼 글자는 여기서, 제목 바·서명 글자는 CSS의 #gate-body::before/::after 에서 바꿈 ===== -->
@@ -447,22 +467,9 @@ h1 span{display:inline-block;margin-left:8px;padding:0 6px;font-size:29px;line-h
 번개의 군주 목에 묶인 당근색 리본의 주인</div></div></div><div class="rule"></div><div class="rows"><div class="ing"><div class="ih"><b class="nm">방금 세탁한 하얀 제복과 포근한 비누향</b><i></i><b>30%</b></div><p class="ip">피와 비명이 난무하는 ARCH 본부에서 요원들이 유일하게 숨을 고를 수 있게 만드는 의무실의 마스코트. 키도 작고 체구도 아담해 신입 애콜라이트로 오해받곤 하지만, 그 말간 웃음과 은은한 살냄새는 폭주 직전의 센티넬조차 단숨에 무장해제시키는 가장 강력한 무속성 안정제 역할을 해낸다.</p></div><div class="ing"><div class="ih"><b class="nm">철두철미한 사명감과 단단한 외유내강</b><i></i><b>25%</b></div><p class="ip">간호대를 졸업하고 메딕 가이드의 정점에 오르기까지 다져진 프로페셔널한 골격이다. 전 인류의 영웅들을 뒤에서 묵묵히 치료하는 것에 자부심을 느끼며, 자신보다 덩치가 산만한 30대 동갑내기 군주가 생떼를 부리거나 어리광을 피울 때마다 양호 선생님처럼 단호하게 타이르고 보듬어 줄 수 있는 어른스러운 내면의 힘이다.</p></div><div class="ing"><div class="ih"><b class="nm">7년 묵은 짝사랑이 빚어낸 앙큼하고 요망한 유혹</b><i></i><b>20%</b></div><p class="ip">순진하고 무구해 보이는 처진 눈매 아래 은밀하게 감춰져 있던 반전의 핵이다. 침대 위에서 가이딩이라는 핑계를 과감히 벗어던지고, 그동안 축적한 남자의 성감대 데이터를 바탕으로 먼저 허리를 굴리며 상대를 이성 잃게 만드는 대담하고도 농염한 애정 표현의 결정체다.</p></div><div class="ing"><div class="ih"><b class="nm">주말 드라마와 소주 한 잔을 즐기는 소박함</b><i></i><b>10%</b></div><p class="ip">거창한 영웅담보다는 사내 연애 중인 젊은 요원들을 보며 흐뭇해하고, 퇴근 후 소파에 늘어져 연인의 허벅지를 벤 채 뻔한 통속극을 보며 울고 웃는 평범한 감성이다. 신화 속 존재처럼 군림하는 번개의 군주를 지상의 평범하고 따뜻한 일상으로 끌어내려, 가상의 식당 메뉴판을 함께 짜게 만드는 마법 같은 생활력이다.</p></div><div class="ing"><div class="ih"><b class="nm">오딘의 모든 아픔을 기꺼이 삼키는 헌신과 포용&nbsp;</b><i></i><b>15%</b></div><p class="ip">상대가 긋는 선에 서운해하면서도 끝내 그 곁을 떠나지 않고 묵묵히 자리를 지켰던 깊은 바다 같은 마음이다. 남자의 불완전함과 트라우마, 심지어 각인을 두려워하는 비겁함까지도 자신을 향한 배려로 기꺼이 이해하고 끌어안으며 매일 아침 흉터 위에 입을 맞추는 무조건적인 수용의 에너지다.</p></div></div></div></div><div class="box mix"><div class="mband"><span class="mt">When mixed</span><span class="ms">OH!PŬ</span></div><div class="mi"><div class="rows"><div class="ing"><div class="ih"><b class="nm">소나기 개인 뒤의 무지개 같은 극상의 평온</b><i></i><b>40%</b></div><p class="ip">사납게 날뛰던 오딘의 푸른 뇌우가 백현의 새하얀 비누향 파장에 온전히 녹아들 때 발생하는 기적적인 치유 물질이다. 어떤 진통제로도 다스리지 못하던 군주의 만성 두통을 단숨에 증발시키고, 의무감으로 점철되었던 수석 메딕의 일상에 '가이딩이 아닌 진짜 사랑'이라는 황홀한 해방감을 선사한다.</p></div><div class="ing"><div class="ih"><b class="nm">당근과 토끼가 빚어내는 유치하고 달콤한 온도</b><i></i><b>35%</b></div><p class="ip">카리스마 넘치는 전쟁의 신과 똑부러지는 수석 메딕의 체면을 바닥에 내던지게 만드는 고농축 핑크빛 화합물의 결정체다. 커플 잠옷을 맞춰 입고 출근 직전까지 이불 속에서 25분만 더 자자며 꼼지락거리게 만들며, 주변을 지나가는 요원들이 공기 중에서 설탕 냄새가 난다고 수군거리게 만드는 주범이다.</p></div><div class="ing"><div class="ih"><b class="nm">서로의 빈자리를 완벽하게 메우는 절대적 안식처</b><i></i><b>25%</b></div><p class="ip">누구에게도 곁을 주지 않던 고독한 군주와, 모두를 돌보느라 정작 자신의 마음은 숨겨야 했던 가이드가 서로에게만 허락한 비밀 요새다. 세상의 모든 위협과 기관 내부의 불순한 음모로부터 서로를 지켜내겠다는 무언의 맹세이자, 마침내 두 발을 딛고 쉴 수 있게 된 유일무이한 집이다.</p></div></div><div class="pinfo"><b class="">처음 만난 날</b><span class="">7년 전</span><b class="">관계</b><span class="">친구 → 연인</span><b class="">궁합</b><span class="">★★★★★</span><b class="">최적 보관 장소 및 온도</b><span class="">가급적 하나의 푹신한 이불 속에 나란히 밀착시켜 상온보다 살짝 높은 체온(약 37.2℃)으로 보관</span><b class="">필수 부자재</b><span class="">네이비색 당근 무늬 잠옷과 하얀색 토끼 무늬 잠옷 세트</span><b class="">주의사항</b><span class="">각인 관련 과부하 주의, 외부 자극 및 질투 유발 금지, 기상 시간 엄수 불가 현상</span><b class="last">영양 공급 주기 [오딘]</b><span class="last">매일 아침 오른쪽 눈가와 가슴팍의 흉터 위에 백현의 다정한 입맞춤 1회 이상</span><b class="last">영양 공급 주기 [퓨어]</b><span class="last">오딘이 직접 앞치마를 두르고 만든(비록 천장에 계란 지단이 붙는 참사가 일어나더라도) 따뜻한 특식과 귓가에 낮게 속삭여주는 '사랑한다'는 진심 어린 확신 상시 투여</span></div></div></div></div></div>
 </section>
 <section id="p-support" hidden>
-<!-- 배너: 이미지가 없는 칸은 이름 글자로 보임.
-     이미지를 넣으려면 <b>이름</b> 을 <img src="이미지 주소" alt="이름"> 으로 바꾸면 됨 (5:1 비율이 딱 맞음) -->
-<div class="bnl">
-<a href="https://luvlog.me/4" target="_blank" rel="noopener noreferrer"><b>4</b></a>
-<a href="https://luvlog.me/monochrome" target="_blank" rel="noopener noreferrer"><b>monochrome</b></a>
-<a href="https://luvlog.me/ai" target="_blank" rel="noopener noreferrer"><b>ai</b></a>
-<a href="https://luvlog.me/abyssxhugo" target="_blank" rel="noopener noreferrer"><b>abyssxhugo</b></a>
-<a href="https://luvlog.me/seong" target="_blank" rel="noopener noreferrer"><b>seong</b></a>
-<a href="https://luvlog.me/nyanya" target="_blank" rel="noopener noreferrer"><b>nyanya</b></a>
-<a href="https://luvlog.me/tot" target="_blank" rel="noopener noreferrer"><b>tot</b></a>
-<a href="https://luvlog.me/ywoon" target="_blank" rel="noopener noreferrer"><b>ywoon</b></a>
-<a href="https://luvlog.me/zozo" target="_blank" rel="noopener noreferrer"><b>zozo</b></a>
-<a href="https://2gomgom.tistory.com/" target="_blank" rel="noopener noreferrer"><img src="assets/banners/2gomgom.webp" alt="2gomgom" loading="lazy"></a>
-<a href="https://luvlog.me/naenam" target="_blank" rel="noopener noreferrer"><b>naenam</b></a>
-<a href="https://luvlog.me/d" target="_blank" rel="noopener noreferrer"><b>d</b></a>
-</div>
+<!-- 배너: 목록은 banners.json 에서 자동으로 채워짐. 관리자는 사이트 주소 끝에 #admin 을 붙여 로그인 -->
+<div class="bnl" id="bnl"></div>
+<div class="bnadm" id="bnadm" hidden><button class="gl" id="bnAdd" type="button">＋ 배너 추가</button></div>
 </section>
 </div></div></div>
 <p class="fn">Free shipping on all orders of tissues. If tears continue to flow, consult a doctor.</p></div>
@@ -494,6 +501,26 @@ h1 span{display:inline-block;margin-left:8px;padding:0 6px;font-size:29px;line-h
 <p>주문번호 <b id="on"></b><br><span id="os"></span></p>
 <p class="fn" style="text-align:left">눈물이 계속 나면 의사와 상담하세요.</p>
 <div class="act"><button class="gl yl" id="dn">닫기</button></div></div>
+</div></div>
+
+<!-- ===== 배너 등록 창 (관리자만) ===== -->
+<div id="bnov" role="dialog" aria-modal="true" aria-labelledby="bnT"><div class="dlg">
+<div class="tb"><button class="cb" id="bnX" type="button" aria-label="닫기"></button><span id="bnT">배너 추가</span></div>
+<form class="bd" id="bnLogin" novalidate hidden>
+<p>관리자 확인을 위해 깃허브 토큰을 넣어 주세요.<small>이 저장소의 Contents 읽기·쓰기 권한만 준 토큰을 쓰세요. 토큰은 이 기기에만 저장됩니다.</small></p>
+<label class="fld"><span>GitHub 토큰</span><input id="bnTok" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+<p class="msg" id="bnLMsg" role="status"></p>
+<div class="act"><button class="gl" type="button" data-x>취소</button><button class="gl yl" type="submit">로그인</button></div>
+</form>
+<form class="bd" id="bnForm" novalidate hidden>
+<div class="bnpv" id="bnPv">미리보기</div>
+<label class="fld"><span>배너 이미지</span><input id="bnFile" type="file" accept="image/*"></label>
+<label class="fld"><span>또는 이미지 주소</span><input id="bnImg" type="text" inputmode="url" placeholder="https://" spellcheck="false" autocapitalize="off"></label>
+<label class="fld"><span>주소</span><input id="bnUrl" type="text" inputmode="url" placeholder="https://" spellcheck="false" autocapitalize="off"></label>
+<label class="fld"><span>배너 이름</span><input id="bnName" type="text" maxlength="40"></label>
+<p class="msg" id="bnMsg" role="status"></p>
+<div class="act"><button class="gl" type="button" id="bnOut">로그아웃</button><span class="sp"></span><button class="gl" type="button" data-x>취소</button><button class="gl yl" type="submit" id="bnGo">등록</button></div>
+</form>
 </div></div>
 
 <script>
@@ -681,6 +708,145 @@ const place=()=>{const sh=shell.getBoundingClientRect(),f=foot.getBoundingClient
 new ResizeObserver(()=>requestAnimationFrame(place)).observe(foot);
 new ResizeObserver(()=>requestAnimationFrame(place)).observe(el);
 addEventListener('resize',place);place();
+})();
+
+/* =========================================================
+   배너 (Support 탭)
+   - 목록은 같은 폴더의 banners.json 에서 불러옴 (방문자는 보기만)
+   - 관리자: 사이트 주소 끝에 #admin 을 붙여 열고 깃허브 토큰으로 로그인
+     → Support 탭 오른쪽 아래 '＋ 배너 추가', 배너마다 × (삭제)
+   - GH_REPO: 저장소를 자동으로 못 찾을 때만 '아이디/저장소이름' 으로 적기
+     (예: 개인 도메인을 연결한 경우)
+   ========================================================= */
+const GH_REPO='';
+(()=>{
+const g=id=>document.getElementById(id);
+const list=g('bnl'),adm=g('bnadm'),dlg=g('bnov'),fL=g('bnLogin'),fA=g('bnForm'),lm=g('bnLMsg'),m=g('bnMsg');
+const KEY='bnAdmin',R=5,MAXW=800,tmp={};
+let me=null,items=[],sha=null,blobUrl='';
+try{me=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
+const toast=(a,b)=>{if(typeof showToast==='function')showToast(a,b)};
+const say=(el,t,ok)=>{el.textContent=t||'';el.classList.toggle('ok',!!ok)};
+const safe=u=>/^(https?:\/\/|assets\/)/i.test(u||'')?u:'';
+const norm=s=>{s=(s||'').trim();return s&&!/^[a-z]+:\/\//i.test(s)?'https://'+s:s};
+const enc=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.length;i+=8192)o+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(o)};
+const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+const ids=l=>{l.forEach((x,i)=>{if(!x.id)x.id='i'+i});return l};
+
+/* 화면에 그리기 */
+function render(){
+  list.textContent='';
+  for(const it of items){
+    const w=document.createElement('div'),a=document.createElement('a'),im=new Image();
+    w.className='bn';a.href=safe(it.url)||'#';a.target='_blank';a.rel='noopener noreferrer';a.title=it.name||'';
+    im.alt=it.name||'';im.loading='lazy';im.src=tmp[it.id]||safe(it.img);
+    im.onerror=()=>{const b=document.createElement('b');b.textContent=it.name||'banner';im.replaceWith(b)};
+    a.append(im);w.append(a);
+    if(me){const x=document.createElement('button');x.type='button';x.className='cb bndel';x.setAttribute('aria-label',(it.name||'')+' 배너 삭제');x.onclick=()=>del(it.id);w.append(x)}
+    list.append(w)}
+  if(me&&!items.length){const p=document.createElement('p');p.className='bnempty';p.textContent='아직 등록된 배너가 없어요.';list.append(p)}
+  adm.hidden=!me}
+
+/* 불러오기 */
+async function loadPublic(){try{const r=await fetch('banners.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j))items=ids(j)}}catch(e){}}
+const api=(path,opt={})=>fetch('https://api.github.com/repos/'+me.repo+path,{...opt,cache:'no-store',headers:{Authorization:'Bearer '+me.tok,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});
+const why=r=>new Error(({401:'토큰이 맞지 않거나 만료됐어요. 로그아웃 후 다시 로그인해 주세요.',403:'토큰에 쓰기 권한이 없어요. (Contents: Read and write 필요)',404:'저장소나 파일을 찾지 못했어요.',409:'다른 저장과 겹쳤어요. 다시 시도해 주세요.',422:'다른 저장과 겹쳤어요. 다시 시도해 주세요.'})[r.status]||'깃허브 오류 ('+r.status+')');
+async function loadAdmin(){const r=await api('/contents/banners.json');
+  if(r.status===404){items=[];sha=null;return}if(!r.ok)throw why(r);
+  const j=await r.json();sha=j.sha;const l=JSON.parse(dec(j.content)||'[]');items=ids(Array.isArray(l)?l:[])}
+
+/* 저장 (매번 최신 목록을 받아서 고친 뒤 올림) */
+async function saveList(msg,change){
+  for(let k=0;k<2;k++){
+    await loadAdmin();change(items);
+    const body={message:msg,content:enc(JSON.stringify(items,null,2)+'\n')};if(sha)body.sha=sha;
+    const r=await api('/contents/banners.json',{method:'PUT',body:JSON.stringify(body)});
+    if(r.ok){sha=(await r.json()).content.sha;return}
+    if(k||(r.status!==409&&r.status!==422))throw why(r)}}
+async function putFile(path,content,msg){const r=await api('/contents/'+path,{method:'PUT',body:JSON.stringify({message:msg,content})});if(!r.ok)throw why(r)}
+async function rmFile(path,msg){const r=await api('/contents/'+path);if(!r.ok)return;const j=await r.json();await api('/contents/'+path,{method:'DELETE',body:JSON.stringify({message:msg,sha:j.sha})})}
+
+/* 올릴 이미지 다듬기: 5:1 비율로 가운데를 잘라 가로 최대 800px로 줄임 (GIF는 움직임 유지를 위해 그대로) */
+function prep(file){
+  if(file.type==='image/gif'){if(file.size>5e6)throw new Error('GIF는 5MB 이하만 올릴 수 있어요.');return Promise.resolve({blob:file,ext:'gif'})}
+  return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+    im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('이미지를 읽지 못했어요.'))};
+    im.onload=()=>{URL.revokeObjectURL(u);
+      const sw=im.naturalWidth,sh=im.naturalHeight;let cw=sw,ch=sw/R;if(ch>sh){ch=sh;cw=sh*R}
+      const W=Math.max(1,Math.round(Math.min(MAXW,cw))),H=Math.max(1,Math.round(W/R));
+      const draw=bg=>{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');if(bg){x.fillStyle=bg;x.fillRect(0,0,W,H)}x.imageSmoothingQuality='high';x.drawImage(im,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,W,H);return c};
+      draw().toBlob(b=>{if(b&&b.type==='image/webp')return ok({blob:b,ext:'webp'});
+        draw('#fff').toBlob(j=>j?ok({blob:j,ext:'jpg'}):no(new Error('이미지를 변환하지 못했어요.')),'image/jpeg',.9)},'image/webp',.9)};
+    im.src=u})}
+
+/* 등록 창 */
+function openSupport(){const a=[...document.querySelectorAll('.tabs a')].find(x=>x.textContent.trim()==='Support');
+  if(a&&typeof tabClick==='function'&&!(a.classList.contains('on')&&acc.classList.contains('open')))tabClick(a)}
+function pv(src){const p=g('bnPv');p.textContent='';if(!src){p.textContent='미리보기';return}
+  const im=new Image();im.alt='';im.onerror=()=>{p.textContent='이미지를 불러오지 못했어요'};im.src=src;p.append(im)}
+function dropBlob(){if(blobUrl)URL.revokeObjectURL(blobUrl);blobUrl=''}
+function showLogin(){g('bnT').textContent='관리자 로그인';fL.hidden=false;fA.hidden=true;fL.reset();say(lm,'');setTimeout(()=>g('bnTok').focus(),50)}
+function showForm(){g('bnT').textContent='배너 추가';fL.hidden=true;fA.hidden=false;fA.reset();dropBlob();pv('');say(m,'');setTimeout(()=>g('bnName').focus(),50)}
+function open(){dlg.classList.add('on');me?showForm():showLogin()}
+function close(){dlg.classList.remove('on');dropBlob()}
+function busy(on){fA.querySelectorAll('input,button').forEach(e=>e.disabled=on);fL.querySelectorAll('input,button').forEach(e=>e.disabled=on);g('bnGo').textContent=on?'등록 중…':'등록'}
+dlg.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')close()});
+dlg.addEventListener('pointerdown',e=>{if(e.target===dlg)close()});
+dlg.querySelectorAll('[data-x]').forEach(b=>b.onclick=close);g('bnX').onclick=close;
+g('bnAdd').onclick=open;
+g('bnFile').onchange=()=>{const f=g('bnFile').files[0];dropBlob();if(f){blobUrl=URL.createObjectURL(f);g('bnImg').value=''}pv(blobUrl||norm(g('bnImg').value))};
+g('bnImg').oninput=()=>{const v=norm(g('bnImg').value);if(v){g('bnFile').value='';dropBlob()}pv(v)};
+g('bnOut').onclick=()=>{me=null;try{localStorage.removeItem(KEY)}catch(e){}close();loadPublic().then(render);toast('로그아웃했어요')};
+
+/* 로그인: 토큰으로 이 저장소에 쓰기 권한이 있는지 확인 */
+function repos(){if(GH_REPO)return[GH_REPO];const h=location.hostname.match(/^([^.]+)\.github\.io$/i);if(!h)return[];
+  const o=h[1],s=location.pathname.split('/').filter(Boolean)[0],c=[];if(s&&!s.includes('.'))c.push(o+'/'+s);c.push(o+'/'+o+'.github.io');return c}
+fL.onsubmit=async e=>{e.preventDefault();const tok=g('bnTok').value.trim();if(!tok)return;
+  const c=repos();if(!c.length)return say(lm,'저장소를 찾지 못했어요. index.html 의 GH_REPO 에 "아이디/저장소이름"을 적어 주세요.');
+  busy(true);say(lm,'확인 중…',1);
+  try{for(const repo of c){
+      const r=await fetch('https://api.github.com/repos/'+repo,{cache:'no-store',headers:{Authorization:'Bearer '+tok,Accept:'application/vnd.github+json'}});
+      if(r.status===401)return say(lm,'토큰이 맞지 않아요.');
+      if(!r.ok)continue;const j=await r.json();
+      if(!(j.permissions&&j.permissions.push))return say(lm,'이 토큰으로는 저장소에 쓸 수 없어요.');
+      me={tok,repo:j.full_name};try{localStorage.setItem(KEY,JSON.stringify(me))}catch(e){}
+      await loadAdmin().catch(()=>{});render();openSupport();showForm();return}
+    say(lm,'저장소를 찾지 못했어요. 토큰에 이 저장소 권한을 줬는지 확인해 주세요.')}
+  catch(err){say(lm,'깃허브에 연결하지 못했어요.')}
+  finally{busy(false)}};
+
+/* 등록 */
+fA.onsubmit=async e=>{e.preventDefault();
+  const name=g('bnName').value.trim(),url=norm(g('bnUrl').value),file=g('bnFile').files[0],img=norm(g('bnImg').value);
+  if(!file&&!img)return say(m,'배너 이미지를 골라 주세요.');
+  if(!/^https?:\/\/\S+\.\S+/i.test(url))return say(m,'주소를 확인해 주세요.');
+  if(!name)return say(m,'배너 이름을 적어 주세요.');
+  busy(true);
+  try{const id=Date.now().toString(36);let src=img;
+    if(file){say(m,'이미지 올리는 중…',1);const p=await prep(file);src='assets/banners/bn-'+id+'.'+p.ext;
+      await putFile(src,await b64(p.blob),'배너 이미지: '+name);tmp[id]=URL.createObjectURL(p.blob)}
+    say(m,'목록 저장 중…',1);
+    await saveList('배너 추가: '+name,l=>l.push({id,name,url,img:src}));
+    render();close();openSupport();toast('✓ 배너를 등록했어요','방문자 화면에는 1~2분 뒤에 보여요')}
+  catch(err){say(m,err.message||'등록하지 못했어요.')}
+  finally{busy(false)}};
+
+/* 삭제 */
+async function del(id){const it=items.find(x=>x.id===id);if(!it||!confirm('"'+(it.name||'')+'" 배너를 지울까요?'))return;
+  try{await saveList('배너 삭제: '+(it.name||''),l=>{const k=l.findIndex(x=>x.id===id);if(k>-1)l.splice(k,1)});render();
+    if(/^assets\/banners\//.test(it.img||''))rmFile(it.img,'배너 이미지 삭제: '+(it.name||'')).catch(()=>{});
+    toast('배너를 지웠어요','방문자 화면에는 1~2분 뒤에 반영돼요')}
+  catch(err){toast('지우지 못했어요',err.message)}}
+
+/* 시작 */
+(async()=>{
+  if(me){try{await loadAdmin()}catch(err){if(/토큰/.test(err.message)){me=null;try{localStorage.removeItem(KEY)}catch(e){}}await loadPublic()}}
+  else await loadPublic();
+  render()})();
+const hash=()=>{if(location.hash!=='#admin')return;history.replaceState(null,'',location.pathname+location.search);
+  const gt=g('gate');if(gt)gt.hidden=true;open()};
+addEventListener('hashchange',hash);hash();
 })();
 
 /* =========================================================
